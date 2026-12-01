@@ -1,0 +1,808 @@
+/* ==============================
+   CONFIGURACIÓN GENERAL
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --dorado: #ffd700;
+    --dorado-claro: #fff0a3;
+    --rojo: #a30d26;
+    --verde: #075c39;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    color: white;
+
+    background:
+        radial-gradient(
+            ellipse at top,
+            #80152d 0%,
+            #390711 50%,
+            #140206 100%
+        );
+}
+
+/* ==============================
+   CONTENEDOR PRINCIPAL
+============================== */
+
+.contenedor {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 850px;
+    margin: auto;
+    padding: 30px 15px;
+    text-align: center;
+}
+
+/* ==============================
+   ENCABEZADO
+============================== */
+
+.decoracion {
+    font-size: 32px;
+    color: var(--dorado);
+    margin-bottom: 12px;
+}
+
+.encabezado h1 {
+    font-size: clamp(24px, 5vw, 42px);
+    color: var(--dorado-claro);
+
+    text-shadow:
+        0 0 10px #ffbb00,
+        0 0 25px #ff990066;
+}
+
+.encabezado h2 {
+    font-size: clamp(36px, 8vw, 70px);
+    letter-spacing: 5px;
+    margin: 10px 0;
+
+    background: linear-gradient(
+        #fff7bc,
+        #ffd700,
+        #b97800,
+        #ffe77a
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+
+    filter: drop-shadow(0 0 10px #ffcc0066);
+}
+
+.subtitulo {
+    font-size: 16px;
+    color: #f8dfc4;
+    margin-bottom: 25px;
+}
+
+/* ==============================
+   CAMPO DEL PARTICIPANTE
+============================== */
+
+.participante {
+    margin: 25px auto;
+    max-width: 340px;
+}
+
+.participante label {
+    display: block;
+    color: var(--dorado-claro);
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.participante input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #c69a35;
+    border-radius: 12px;
+    background: #21080f;
+    color: white;
+    text-align: center;
+    font-size: 18px;
+    outline: none;
+}
+
+.participante input:focus {
+    border-color: var(--dorado);
+
+    box-shadow:
+        0 0 10px #ffd700,
+        0 0 20px #ffd70044;
+}
+
+/* ==============================
+   RULETA
+============================== */
+
+.zona-ruleta {
+    position: relative;
+    width: min(540px, 88vw);
+    margin: 40px auto 25px;
+}
+
+.marco-ruleta {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    padding: 25px;
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        #fff4b0,
+        #c28a13,
+        #ffe77a,
+        #805000,
+        #ffd700
+    );
+
+    box-shadow:
+        0 0 15px #ffd700,
+        0 0 40px #ffae0066,
+        0 0 70px #ffae0033,
+        inset 0 0 12px #754400;
+}
+
+#ruleta {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 4px solid #805000;
+
+    transition: transform 5s cubic-bezier(
+        0.12,
+        0.75,
+        0.15,
+        1
+    );
+}
+
+/* ==============================
+   LUCES DORADAS
+============================== */
+
+#luces {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.luz {
+    position: absolute;
+    width: clamp(8px, 2vw, 14px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+
+    background: #fff9c4;
+
+    transform: translate(-50%, -50%);
+
+    box-shadow:
+        0 0 5px #ffffff,
+        0 0 10px #ffd700,
+        0 0 20px #ffb300;
+
+    animation: brillar 1s infinite alternate;
+}
+
+@keyframes brillar {
+
+    0% {
+        opacity: 0.5;
+    }
+
+    100% {
+        opacity: 1;
+
+        box-shadow:
+            0 0 8px white,
+            0 0 16px gold,
+            0 0 25px orange;
+    }
+}
+
+/* ==============================
+   FLECHA INDICADORA
+============================== */
+
+.flecha {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 42px;
+    height: 60px;
+
+    background: linear-gradient(
+        90deg,
+        #a66b00,
+        #fff4a3,
+        #ffd700,
+        #a66b00
+    );
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        50% 100%
+    );
+
+    z-index: 5;
+}
+
+/* ==============================
+   BOTÓN CENTRAL
+============================== */
+
+.boton-girar {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 25%;
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+    border: 5px solid #fff1a0;
+
+    background: radial-gradient(
+        circle at top,
+        #fff5b5,
+        #ffd700,
+        #ad7300
+    );
+
+    color: #5b2200;
+    font-size: clamp(13px, 3vw, 22px);
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 4;
+
+    box-shadow:
+        0 0 15px #ffd700,
+        0 5px 15px #00000088;
+}
+
+.boton-girar:hover:not(:disabled) {
+    filter: brightness(1.2);
+}
+
+.boton-girar:disabled {
+    cursor: not-allowed;
+    filter: brightness(0.7);
+}
+
+/* ==============================
+   MENSAJES
+============================== */
+
+.mensaje {
+    color: #ffe9a5;
+    font-size: 16px;
+    min-height: 45px;
+    margin-top: 25px;
+}
+
+footer {
+    margin-top: 25px;
+    color: #d6b67d;
+    font-size: 14px;
+}
+
+/* ==============================
+   VENTANA DE RESULTADO
+============================== */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: 90%;
+    max-width: 450px;
+    max-height: 90vh;
+
+    background: #390711;
+    color: white;
+    border: 3px solid gold;
+    border-radius: 20px;
+
+    box-shadow: 0 0 35px #ffd70088;
+}
+
+.modal::backdrop {
+    background: #000000bb;
+    backdrop-filter: blur(5px);
+}
+
+.tarjeta-resultado {
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.regalo {
+    font-size: 70px;
+    margin-bottom: 15px;
+}
+
+.tarjeta-resultado h2 {
+    color: var(--dorado-claro);
+    margin-bottom: 20px;
+}
+
+.tarjeta-resultado h3 {
+    color: gold;
+    font-size: clamp(28px, 7vw, 45px);
+    margin: 25px 0;
+    overflow-wrap: anywhere;
+
+    text-shadow: 0 0 20px #ffd70088;
+}
+
+.secreto {
+    margin: 20px 0;
+    color: #ffe7bd;
+}
+
+.boton-dorado {
+    padding: 14px 25px;
+    border: none;
+    border-radius: 30px;
+
+    background: linear-gradient(
+        #fff2a6,
+        #d9a000
+    );
+
+    color: #4c2200;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* ==============================
+   NIEVE
+============================== */
+
+#nieve {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.copo {
+    position: absolute;
+    top: -30px;
+    color: white;
+    opacity: 0.7;
+    animation: caer linear infinite;
+}
+
+@keyframes caer {
+
+    from {
+        transform: translateY(-30px) rotate(0deg);
+    }
+
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* ==============================
+   ADAPTACIÓN A CELULARES
+============================== */
+
+@media (max-width: 480px) {
+
+    .marco-ruleta {
+        padding: 18px;
+    }
+
+    .encabezado h2 {
+        letter-spacing: 3px;
+    }
+
+    .contenedor {
+        padding-top: 20px;
+    }
+}
+
+/* Accesibilidad: reducir animaciones */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .luz,
+    .copo {
+        animation: none;
+    }
+
+    #nieve {
+        display: none;
+    }
+
+    #ruleta {
+        transition-duration: 0.1s;
+    }
+}
+
+/* ==============================
+   CAJA DE REGALO ANIMADA
+============================== */
+
+.caja-regalo {
+    position: relative;
+    width: 130px;
+    height: 130px;
+    margin: 35px auto;
+
+    filter: drop-shadow(0 0 20px #ffd70088);
+}
+
+.cuerpo-regalo {
+    position: absolute;
+    bottom: 0;
+    left: 10px;
+
+    width: 110px;
+    height: 95px;
+
+    border: 2px solid #ffe58a;
+    border-radius: 5px;
+
+    background: linear-gradient(
+        90deg,
+        #a30d26 0%,
+        #dc2546 40%,
+        #ffd700 40%,
+        #ffe68a 60%,
+        #dc2546 60%,
+        #a30d26 100%
+    );
+}
+
+.tapa-regalo {
+    position: absolute;
+    top: 15px;
+    left: 0;
+
+    width: 130px;
+    height: 30px;
+
+    border: 2px solid #fff0a3;
+    border-radius: 5px;
+
+    background: linear-gradient(
+        90deg,
+        #c28a13,
+        #fff0a3,
+        #ffd700,
+        #c28a13
+    );
+
+    z-index: 2;
+
+    transition:
+        transform 0.8s ease,
+        opacity 0.8s ease;
+}
+
+/* Lazo dorado */
+
+.lazo {
+    position: absolute;
+    top: -25px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 20px;
+    height: 25px;
+
+    background: gold;
+    border-radius: 5px;
+}
+
+.lazo::before,
+.lazo::after {
+    content: "";
+    position: absolute;
+
+    width: 38px;
+    height: 25px;
+
+    border: 6px solid gold;
+    border-radius: 50%;
+}
+
+.lazo::before {
+    right: 10px;
+    transform: rotate(25deg);
+}
+
+.lazo::after {
+    left: 10px;
+    transform: rotate(-25deg);
+}
+
+/* Movimiento de suspenso */
+
+.caja-regalo.temblando {
+    animation: temblar 0.35s infinite;
+}
+
+@keyframes temblar {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(-8deg);
+    }
+
+    75% {
+        transform: rotate(8deg);
+    }
+}
+
+/* Apertura de la caja */
+
+.caja-regalo.abierta .tapa-regalo {
+    transform: translateY(-90px) rotate(-25deg);
+    opacity: 0;
+}
+
+/* Resultado */
+
+.resultado-oculto {
+    display: none;
+}
+
+.resultado-visible {
+    display: block;
+    animation: revelarResultado 1s ease forwards;
+}
+
+@keyframes revelarResultado {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ==============================
+   CONFETI NAVIDEÑO
+============================== */
+
+#confeti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 9999;
+}
+
+.particula-confeti {
+    position: absolute;
+    top: -20px;
+
+    width: 10px;
+    height: 15px;
+
+    border-radius: 2px;
+
+    animation: caerConfeti linear forwards;
+}
+
+@keyframes caerConfeti {
+    from {
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 1;
+    }
+
+    to {
+        transform:
+            translateY(110vh)
+            translateX(var(--desplazamiento))
+            rotate(720deg);
+
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .caja-regalo.temblando,
+    .resultado-visible {
+        animation: none;
+    }
+
+    .tapa-regalo {
+        transition: none;
+    }
+
+    .particula-confeti {
+        display: none;
+    }
+}
+
+/* ==============================
+   VENTANAS EMERGENTES DE ALERTA
+============================== */
+
+.modal-alerta {
+
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    box-sizing: border-box;
+
+    width: 90%;
+    max-width: 400px;
+
+    padding: 0;
+
+    background: linear-gradient(
+        145deg,
+        #480d1c,
+        #21080f
+    );
+
+    color: #fff5df;
+
+    border: 2px solid #d4af37;
+    border-radius: 22px;
+
+    box-shadow:
+        0 0 25px #ffd70055,
+        0 15px 50px #00000088;
+
+    overflow: hidden;
+
+}
+
+.modal-alerta[open] {
+
+    animation: aparecerAlerta 0.3s ease;
+
+}
+
+.modal-alerta::backdrop {
+
+    background: rgba(0, 0, 0, 0.75);
+
+    backdrop-filter: blur(5px);
+
+}
+
+.tarjeta-alerta {
+
+    padding: 30px 25px;
+
+    text-align: center;
+
+}
+
+.icono-alerta {
+
+    font-size: 55px;
+
+    margin-bottom: 15px;
+
+}
+
+#tituloAlerta {
+
+    color: #f5ce68;
+
+    font-size: 25px;
+
+    margin: 0 0 15px;
+
+}
+
+#mensajeAlerta {
+
+    color: #fff5df;
+
+    font-size: 17px;
+
+    line-height: 1.6;
+
+    margin-bottom: 25px;
+
+}
+
+#cerrarAlerta {
+
+    min-width: 150px;
+
+    padding: 12px 25px;
+
+    cursor: pointer;
+
+}
+
+/* Tipos de alerta */
+
+.modal-alerta[data-tipo="error"] {
+
+    border-color: #ff6666;
+
+    box-shadow: 0 0 25px #ff333344;
+
+}
+
+.modal-alerta[data-tipo="advertencia"] {
+
+    border-color: #f5ce68;
+
+}
+
+.modal-alerta[data-tipo="informacion"] {
+
+    border-color: #d4af37;
+
+}
+
+.modal-alerta[data-tipo="exito"] {
+
+    border-color: #65c98c;
+
+    box-shadow: 0 0 25px #65c98c44;
+
+}
+
+/* Animación de aparición */
+
+@keyframes aparecerAlerta {
+
+    from {
+
+        opacity: 0;
+
+        transform: scale(0.85);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: scale(1);
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .modal-alerta[open] {
+
+        animation: none;
+
+    }
+
+}

@@ -1,0 +1,623 @@
+/* ==============================
+   CONTENEDOR ADMINISTRADOR
+============================== */
+
+.contenedor-admin {
+    width: 100%;
+    max-width: 1000px;
+    margin: auto;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* ==============================
+   TARJETAS
+============================== */
+
+.tarjeta-admin {
+    background: linear-gradient(
+        145deg,
+        #430d19,
+        #21060d
+    );
+
+    border: 1px solid #c69a35;
+    border-radius: 18px;
+    padding: 25px;
+    margin: 25px 0;
+
+    box-shadow:
+        0 0 15px #ffd70022,
+        0 8px 20px #00000044;
+}
+
+.tarjeta-admin h2 {
+    color: #fff0a3;
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+
+/* ==============================
+   INICIO DE SESIÓN
+============================== */
+
+.login {
+    max-width: 420px;
+    margin: 40px auto;
+}
+
+.login label {
+    display: block;
+    text-align: left;
+    color: #ffe7bd;
+    margin: 15px 0 8px;
+}
+
+.contenedor-admin input {
+    width: 100%;
+    padding: 14px;
+
+    background: #21080f;
+    color: white;
+
+    border: 1px solid #c69a35;
+    border-radius: 10px;
+
+    font-size: 16px;
+    outline: none;
+}
+
+.contenedor-admin input:focus {
+    border-color: gold;
+    box-shadow: 0 0 12px #ffd70055;
+}
+
+.login .boton-dorado {
+    width: 100%;
+    margin-top: 25px;
+}
+
+
+/* ==============================
+   BARRA ADMINISTRADOR
+============================== */
+
+.barra-admin {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    margin: 30px 0;
+}
+
+.barra-admin h3 {
+    color: #ffe7bd;
+}
+
+
+/* ==============================
+   ESTADÍSTICAS
+============================== */
+
+.estadisticas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.estadistica {
+    padding: 25px 10px;
+
+    border: 1px solid #c69a35;
+    border-radius: 15px;
+
+    background: linear-gradient(
+        145deg,
+        #075c39,
+        #03291a
+    );
+
+    box-shadow: 0 0 15px #ffd70022;
+}
+
+.estadistica span {
+    font-size: 30px;
+}
+
+.estadistica h3 {
+    color: gold;
+    font-size: 40px;
+    margin: 12px 0;
+}
+
+.estadistica p {
+    color: #fff0a3;
+}
+
+
+/* ==============================
+   FORMULARIO PARTICIPANTE
+============================== */
+
+.form-participante {
+    display: flex;
+    gap: 12px;
+}
+
+.form-participante input {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* ==============================
+   TABLA
+============================== */
+
+.tabla-contenedor {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background: #075c39;
+    color: #fff0a3;
+}
+
+th,
+td {
+    padding: 15px;
+    border-bottom: 1px solid #c69a3533;
+    text-align: center;
+}
+
+tbody tr:hover {
+    background: #ffffff08;
+}
+
+
+/* ==============================
+   ESTADOS
+============================== */
+
+.estado-pendiente {
+    display: inline-block;
+    padding: 7px 12px;
+
+    border-radius: 20px;
+    background: #ffd70022;
+    color: #ffe77a;
+}
+
+.estado-realizado {
+    display: inline-block;
+    padding: 7px 12px;
+
+    border-radius: 20px;
+    background: #16834b44;
+    color: #8fffb7;
+}
+
+
+/* ==============================
+   BOTONES
+============================== */
+
+.boton-secundario {
+    padding: 12px 20px;
+
+    border: 1px solid #c69a35;
+    border-radius: 25px;
+
+    background: transparent;
+    color: #ffe77a;
+
+    cursor: pointer;
+}
+
+.boton-secundario:hover {
+    background: #ffd70022;
+}
+
+.boton-eliminar {
+    padding: 8px 15px;
+
+    background: #a30d26;
+    color: white;
+
+    border: 1px solid #ff657c;
+    border-radius: 8px;
+
+    cursor: pointer;
+}
+
+.boton-eliminar:hover {
+    background: #d51c3b;
+}
+
+.contenedor-admin button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* ==============================
+   CONTROL DEL SORTEO
+============================== */
+
+.acciones-sorteo {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+#estadoSorteo {
+    color: #ffe7bd;
+}
+
+
+/* ==============================
+   MENSAJES
+============================== */
+
+.mensaje-admin {
+    color: #ffe77a;
+    margin-top: 15px;
+    overflow-wrap: anywhere;
+}
+
+.mensaje-error {
+    color: #ff8999;
+}
+
+.mensaje-exito {
+    color: #8fffb7;
+}
+
+
+/* ==============================
+   DISEÑO RESPONSIVO
+============================== */
+
+@media (max-width: 600px) {
+
+    .contenedor-admin {
+        padding: 20px 12px;
+    }
+
+    .tarjeta-admin {
+        padding: 18px;
+    }
+
+    .estadisticas {
+        gap: 8px;
+    }
+
+    .estadistica h3 {
+        font-size: 28px;
+    }
+
+    .estadistica p {
+        font-size: 12px;
+    }
+
+    .form-participante {
+        flex-direction: column;
+    }
+
+    th,
+    td {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+}
+/* ==============================
+   CÓDIGOS DE ACCESO
+============================== */
+
+.codigo-acceso {
+    display: inline-block;
+
+    padding: 8px 12px;
+
+    background: #21080f;
+    color: #fff0a3;
+
+    border: 1px dashed #c69a35;
+    border-radius: 8px;
+
+    font-family: monospace;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+
+/* ==============================
+   ACCIONES DE PARTICIPANTES
+============================== */
+
+.acciones-participante {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.boton-copiar {
+    padding: 8px 12px;
+
+    background: #075c39;
+    color: #fff0a3;
+
+    border: 1px solid #c69a35;
+    border-radius: 8px;
+
+    cursor: pointer;
+}
+
+.boton-copiar:hover {
+    background: #16834b;
+}
+
+
+/* ==============================
+   AVISO DEL SORTEO
+============================== */
+
+.aviso-sorteo {
+    padding: 15px;
+    margin-bottom: 20px;
+
+    background: #ffd7000d;
+    color: #ffe7bd;
+
+    border: 1px dashed #c69a35;
+    border-radius: 10px;
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+/* ==============================
+   ZONA DE REINICIO
+============================== */
+
+.zona-reinicio {
+
+    border: 1px solid #ff657c;
+
+    background: linear-gradient(
+        145deg,
+        #430d19,
+        #21060d
+    );
+
+    box-shadow: 0 0 15px #ff333322;
+
+}
+
+.zona-reinicio h2 {
+
+    color: #ff8999;
+
+}
+
+.aviso-reinicio {
+
+    padding: 15px;
+
+    margin-bottom: 20px;
+
+    background: #ff33330d;
+
+    color: #ffe7bd;
+
+    border: 1px dashed #ff657c;
+
+    border-radius: 10px;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+}
+
+
+/* ==============================
+   BOTÓN DE REINICIO
+============================== */
+
+.boton-peligro {
+
+    padding: 13px 25px;
+
+    background: linear-gradient(
+        145deg,
+        #c41e3a,
+        #870d24
+    );
+
+    color: #ffffff;
+
+    border: 1px solid #ff657c;
+
+    border-radius: 25px;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: background 0.3s ease,
+                box-shadow 0.3s ease;
+
+}
+
+.boton-peligro:hover:not(:disabled) {
+
+    background: #d51c3b;
+
+    box-shadow: 0 0 15px #ff333355;
+
+}
+
+.boton-peligro:disabled {
+
+    opacity: 0.5;
+
+    cursor: not-allowed;
+
+}
+
+
+/* ==============================
+   MODAL ADMINISTRADOR
+============================== */
+
+.modal-admin {
+
+    position: fixed;
+
+    inset: 0;
+
+    margin: auto;
+
+    width: 90%;
+
+    max-width: 450px;
+
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+}
+
+#tituloModalAdmin {
+
+    color: #f5ce68;
+
+    font-size: 25px;
+
+    margin: 0 0 15px;
+
+}
+
+#mensajeModalAdmin {
+
+    color: #fff5df;
+
+    font-size: 17px;
+
+    line-height: 1.6;
+
+    margin-bottom: 25px;
+
+    white-space: pre-line;
+
+}
+
+
+/* ==============================
+   BOTONES DEL MODAL
+============================== */
+
+.acciones-modal-admin {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-top: 25px;
+
+}
+
+.acciones-modal-admin button {
+
+    min-width: 130px;
+
+    padding: 12px 20px;
+
+}
+
+
+/* ==============================
+   MODAL DE PELIGRO
+============================== */
+
+.modal-admin[data-tipo="peligro"] {
+
+    border-color: #ff657c;
+
+    box-shadow: 0 0 25px #ff333344;
+
+}
+
+.modal-admin[data-tipo="peligro"]
+#btnConfirmarModal {
+
+    background: linear-gradient(
+        145deg,
+        #c41e3a,
+        #870d24
+    );
+
+    color: white;
+
+    border: 1px solid #ff657c;
+
+}
+
+
+/* ==============================
+   DISEÑO RESPONSIVO DEL MODAL
+============================== */
+
+@media (max-width: 480px) {
+
+    .acciones-modal-admin {
+
+        flex-direction: column;
+
+    }
+
+    .acciones-modal-admin button {
+
+        width: 100%;
+
+    }
+
+    #tituloModalAdmin {
+
+        font-size: 22px;
+
+    }
+
+    #mensajeModalAdmin {
+
+        font-size: 15px;
+
+    }
+
+}

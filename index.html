@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Amigo secreto navideño MARAMBIO</title>
+
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+    <!-- Efecto de nieve -->
+    <div id="nieve" aria-hidden="true"></div>
+
+    <main class="contenedor">
+
+        <!-- Encabezado -->
+        <header class="encabezado">
+
+            <div class="decoracion">✦ 🎄 ✦</div>
+
+            <h1>Amigo secreto navideño</h1>
+
+            <h2>MARAMBIO</h2>
+
+            <p class="subtitulo">
+                ¡Que la magia de la Navidad elija tu amigo secreto!
+            </p>
+
+        </header>
+
+        <!-- Datos del participante -->
+        <section class="participante">
+
+            <label for="nombre">
+                ¿Quién eres?
+            </label>
+
+            <input
+                type="text"
+                id="nombre"
+                placeholder="Escribe tu nombre"
+                autocomplete="off"
+                required
+            >
+
+            <!-- Código secreto del participante -->
+            <div class="campo-codigo">
+
+                <label for="codigoAcceso">
+                    Tu código secreto
+                </label>
+
+                <input
+                    type="password"
+                    id="codigoAcceso"
+                    placeholder="Ingresa tu código secreto"
+                    maxlength="12"
+                    autocomplete="off"
+                    autocapitalize="characters"
+                    spellcheck="false"
+                    required
+                >
+
+            </div>
+
+        </section>
+
+        <!-- Ruleta -->
+        <section class="zona-ruleta">
+
+            <div class="flecha"></div>
+
+            <div class="marco-ruleta">
+
+                <!-- Luces doradas -->
+                <div id="luces"></div>
+
+                <!-- Ruleta giratoria -->
+                <canvas
+                    id="ruleta"
+                    width="600"
+                    height="600">
+                </canvas>
+
+                <!-- Botón central -->
+                <button id="girar" class="boton-girar">
+                    ¡GIRAR!
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Mensaje informativo -->
+        <p id="mensaje" class="mensaje" role="status">
+            Escribe tu nombre y código secreto para girar la ruleta.
+        </p>
+
+        <footer>
+            Navidad 2026 · Familia MARAMBIO
+        </footer>
+
+    </main>
+
+    <!-- Ventana de resultado -->
+    <dialog id="modalResultado" class="modal">
+
+        <div class="tarjeta-resultado">
+
+            <h2 id="saludo"></h2>
+
+            <!-- Caja de regalo animada -->
+            <div id="cajaRegalo" class="caja-regalo">
+
+                <div class="tapa-regalo">
+                    <div class="lazo"></div>
+                </div>
+
+                <div class="cuerpo-regalo"></div>
+
+            </div>
+
+            <!-- Resultado oculto inicialmente -->
+            <div id="contenidoResultado" class="resultado-oculto">
+
+                <p>Tu amigo secreto navideño es...</p>
+
+                <h3 id="amigoSecreto"></h3>
+
+                <p class="secreto">
+                    🤫 ¡Recuerda guardar el secreto!
+                </p>
+
+                <button id="cerrarModal" class="boton-dorado">
+                    Guardar mi secreto
+                </button>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+    <!-- Contenedor del confeti -->
+    <div id="confeti" aria-hidden="true"></div>
+
+    <!-- Ventana emergente de alertas -->
+<dialog
+    id="modalAlerta"
+    class="modal-alerta"
+    aria-labelledby="tituloAlerta"
+    aria-describedby="mensajeAlerta"
+>
+
+    <div class="tarjeta-alerta">
+
+        <div id="iconoAlerta" class="icono-alerta">
+            ⚠️
+        </div>
+
+        <h2 id="tituloAlerta">
+            Atención
+        </h2>
+
+        <p id="mensajeAlerta"></p>
+
+        <button
+            id="cerrarAlerta"
+            class="boton-dorado"
+            autofocus
+        >
+            Aceptar
+        </button>
+
+    </div>
+
+</dialog>
+
+    <!-- JavaScript principal -->
+    <script type="module" src="js/ruleta.js"></script>
+
+</body>
+
+</html>

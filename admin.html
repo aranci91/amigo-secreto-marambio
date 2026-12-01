@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Administración | Navidad MARAMBIO</title>
+
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/admin.css">
+
+</head>
+
+<body>
+
+    <main class="contenedor-admin">
+
+        <header class="encabezado">
+
+            <div class="decoracion">✦ 🎄 ✦</div>
+
+            <h1>Amigo secreto navideño</h1>
+
+            <h2>MARAMBIO</h2>
+
+            <p class="subtitulo">
+                Panel de administración
+            </p>
+
+        </header>
+
+        <!-- INICIO DE SESIÓN -->
+
+        <section id="seccionLogin" class="tarjeta-admin login">
+
+            <h2>🔐 Acceso administrador</h2>
+
+            <form id="formLogin">
+
+                <label for="correo">Correo electrónico</label>
+
+                <input
+                    type="email"
+                    id="correo"
+                    autocomplete="username"
+                    required
+                >
+
+                <label for="password">Contraseña</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button
+                    type="submit"
+                    id="btnLogin"
+                    class="boton-dorado">
+
+                    Iniciar sesión
+
+                </button>
+
+            </form>
+
+            <p id="mensajeLogin"
+                class="mensaje-admin"
+                role="status">
+            </p>
+
+        </section>
+
+        <!-- PANEL DE ADMINISTRACIÓN -->
+
+        <section id="panelAdmin" hidden>
+
+            <div class="barra-admin">
+
+                <h3>🎅 Administración navideña</h3>
+
+                <button
+                    id="btnCerrarSesion"
+                    class="boton-secundario">
+
+                    Cerrar sesión
+
+                </button>
+
+            </div>
+
+            <!-- RESUMEN -->
+
+            <div class="estadisticas">
+
+                <article class="estadistica">
+
+                    <span>👥</span>
+
+                    <h3 id="totalParticipantes">0</h3>
+
+                    <p>Participantes</p>
+
+                </article>
+
+                <article class="estadistica">
+
+                    <span>⏳</span>
+
+                    <h3 id="totalPendientes">0</h3>
+
+                    <p>Pendientes</p>
+
+                </article>
+
+                <article class="estadistica">
+
+                    <span>🎁</span>
+
+                    <h3 id="totalRealizados">0</h3>
+
+                    <p>Realizados</p>
+
+                </article>
+
+            </div>
+
+            <!-- REGISTRAR PARTICIPANTE -->
+
+            <section class="tarjeta-admin">
+
+                <h2>Agregar participante</h2>
+
+                <form
+                    id="formParticipante"
+                    class="form-participante">
+
+                    <input
+                        type="text"
+                        id="nombreParticipante"
+                        placeholder="Nombre del familiar"
+                        maxlength="80"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button
+                        type="submit"
+                        id="btnAgregar"
+                        class="boton-dorado">
+
+                        + Agregar
+
+                    </button>
+
+                </form>
+
+                <p id="mensajeParticipante"
+                    class="mensaje-admin"
+                    role="status">
+                </p>
+
+            </section>
+
+            <!-- LISTADO DE PARTICIPANTES -->
+
+            <section class="tarjeta-admin">
+
+                <h2>Participantes registrados</h2>
+
+                <div class="tabla-contenedor">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Nombre</th>
+                                <th>Código de acceso</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="tablaParticipantes">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- CONTROL DEL SORTEO -->
+
+            <section class="tarjeta-admin">
+
+                <h2>🎰 Control del sorteo</h2>
+
+                <p class="aviso-sorteo">
+
+                    Una vez iniciado el sorteo, no podrás
+                    agregar ni eliminar participantes.
+
+                    Las asignaciones serán únicas y permanecerán
+                    ocultas hasta que cada participante
+                    gire la ruleta.
+
+                </p>
+
+                <p id="estadoSorteo">
+
+                    Sorteo pendiente de iniciar
+
+                </p>
+
+                <div class="acciones-sorteo">
+
+                    <button
+                        id="btnIniciarSorteo"
+                        class="boton-dorado"
+                        disabled>
+
+                        Iniciar sorteo
+
+                    </button>
+
+                    <button
+                        id="btnCopiarEnlace"
+                        class="boton-secundario">
+
+                        Copiar enlace
+
+                    </button>
+
+                </div>
+
+                <p id="mensajeSorteo"
+                    class="mensaje-admin"
+                    role="status">
+                </p>
+
+            </section>
+
+            <!-- REINICIAR SORTEO -->
+
+            <section class="tarjeta-admin zona-reinicio">
+
+                <h2>⚠️ Reiniciar sorteo</h2>
+
+                <p class="aviso-reinicio">
+
+                    Esta acción eliminará todas las asignaciones
+                    actuales y devolverá a los participantes
+                    al estado Pendiente.
+
+                    Los nombres y códigos secretos se conservarán.
+
+                </p>
+
+                <button
+                    id="btnReiniciarSorteo"
+                    class="boton-peligro"
+                    disabled>
+
+                    Reiniciar sorteo
+
+                </button>
+
+            </section>
+
+        </section>
+
+        <footer>
+
+            Navidad 2026 · Familia MARAMBIO
+
+        </footer>
+
+    </main>
+
+    <!-- VENTANA EMERGENTE DE ADMINISTRACIÓN -->
+
+    <dialog
+        id="modalAdmin"
+        class="modal-alerta modal-admin"
+        aria-labelledby="tituloModalAdmin"
+        aria-describedby="mensajeModalAdmin">
+
+        <div class="tarjeta-alerta">
+
+            <div
+                id="iconoModalAdmin"
+                class="icono-alerta">
+
+                ⚠️
+
+            </div>
+
+            <h2 id="tituloModalAdmin">
+
+                Confirmar acción
+
+            </h2>
+
+            <p id="mensajeModalAdmin"></p>
+
+            <div class="acciones-modal-admin">
+
+                <button
+                    id="btnCancelarModal"
+                    class="boton-secundario"
+                    autofocus>
+
+                    Cancelar
+
+                </button>
+
+                <button
+                    id="btnConfirmarModal"
+                    class="boton-dorado">
+
+                    Confirmar
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+    <script type="module" src="js/admin.js"></script>
+
+</body>
+
+</html>
